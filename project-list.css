@@ -1,0 +1,290 @@
+/* Project List Container */
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: 5rem;
+    /* Space for FAB button */
+}
+
+/* Project Item Card */
+.project-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    /* Add gap between text and arrow */
+}
+
+/* Ensure text container takes available space */
+.project-item>div:first-child {
+    flex: 1;
+    min-width: 0;
+    /* Allow text truncation if needed */
+}
+
+/* Glassmorphism effect for project cards */
+@supports (backdrop-filter: blur(10px)) {
+    .project-item {
+        background: var(--bg-surface-glass);
+        backdrop-filter: blur(10px);
+    }
+}
+
+.project-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--primary);
+}
+
+.navigation-arrow {
+    /* Start invisible (opacity 0) and slightly shifted left */
+    opacity: 0;
+    transform: translateX(-10px);
+
+    /* Flexbox centers the arrow icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Size and shape */
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    /* Prevents shrinking in flex container */
+    border-radius: 50%;
+    /* Perfect circle */
+
+    /* Gradient background (matches FAB button) */
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+
+    /* Shadow for depth */
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+
+    /* Smooth transitions for all properties */
+    transition:
+        opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        /* Fade in/out */
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        /* Slide and bounce */
+        box-shadow 0.3s ease;
+    /* Shadow expansion */
+
+    /* Prevent text selection when clicking rapidly */
+    user-select: none;
+
+    /* Cursor feedback */
+    cursor: pointer;
+}
+
+/* Always show arrow on touch devices or small screens for better affordance */
+@media (max-width: 1024px) {
+    .navigation-arrow {
+        opacity: 1;
+        transform: translateX(0);
+        width: 2.5rem;
+        height: 2.5rem;
+        min-width: 2.5rem;
+        background: transparent;
+        /* Subtle on mobile to reduce noise? Or keep it? Let's keep it but maybe simpler */
+        box-shadow: none;
+        border: 1px solid var(--border);
+    }
+
+    .navigation-arrow svg {
+        color: var(--primary);
+    }
+}
+
+/* SVG Arrow Styling */
+.navigation-arrow svg {
+    /* Size relative to container */
+    width: 1.5rem;
+    height: 1.5rem;
+
+    /* Color */
+    color: white;
+    fill: none;
+    /* Transparent fill, only stroke visible */
+    stroke: currentColor;
+    /* Inherits color from parent */
+    stroke-width: 2.5;
+    /* Thickness of arrow lines */
+    stroke-linecap: round;
+    /* Rounded ends */
+    stroke-linejoin: round;
+    /* Rounded corners */
+
+    /* Start slightly rotated back for spring effect */
+    transform: translateX(-3px) rotate(-5deg);
+
+    /* Smooth animation when arrow appears */
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Bouncy easing */
+}
+
+/* Hover State: Arrow becomes visible */
+.project-item:hover .navigation-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    /* Slide into place */
+
+    /* Enhance shadow on hover */
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Hover State: SVG animates */
+.project-item:hover .navigation-arrow svg {
+    /* Slide forward and rotate slightly for dynamic feel */
+    transform: translateX(2px) rotate(0deg);
+
+    /* Animate on loop while hovering */
+    animation: arrow-pulse 1.5s ease-in-out infinite;
+}
+
+/* Keyframe Animation: Pulsing Arrow */
+@keyframes arrow-pulse {
+
+    0%,
+    100% {
+        /* Start and end position: Slightly back */
+        transform: translateX(0px) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        /* Middle: Move forward and slight rotation for "pointing" effect */
+        transform: translateX(6px) rotate(3deg);
+        opacity: 0.8;
+    }
+}
+
+/* Active State: When clicking */
+.navigation-arrow:active {
+    /* Scale down for tactile feedback */
+    transform: translateX(0) scale(0.9);
+
+    /* Brighten background */
+    background: linear-gradient(135deg, var(--primary-hover), var(--accent));
+
+    /* Tighten shadow */
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
+}
+
+/* Accessibility: Focus state for keyboard navigation */
+.project-item:focus-within:hover .navigation-arrow {
+    opacity: 1;
+    transform: translateX(0);
+
+    /* Add focus ring */
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Responsive: Smaller arrow on mobile */
+@media (max-width: 768px) {
+    .navigation-arrow {
+        width: 2.5rem;
+        height: 2.5rem;
+        min-width: 2.5rem;
+    }
+
+    .navigation-arrow svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+}
+
+/* Reduced Motion: Respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    .navigation-arrow,
+    .navigation-arrow svg {
+        /* Disable transitions for users with vestibular disorders */
+        transition: none;
+        animation: none;
+    }
+
+    /* Still show arrow on hover, just no animation */
+    .project-item:hover .navigation-arrow {
+        opacity: 1;
+    }
+}
+
+/* Project Title */
+.project-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: var(--space-xs);
+    /* Gradient text effect on hover */
+    transition: background 0.3s ease;
+}
+
+.project-item:hover .project-title {
+    background: linear-gradient(to right, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Project Description */
+.project-desc {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: var(--space-md);
+    line-height: 1.6;
+}
+
+/* Project Meta Information */
+.project-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.project-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Project Stats (task count, etc.) */
+.project-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+@media (min-width: 768px) {
+    .body {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: var(--space-lg);
+    }
+}
+
+@media (min-width: 1024px) {
+    .body {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+}

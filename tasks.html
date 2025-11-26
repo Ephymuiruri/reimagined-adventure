@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+    <meta name="description" content="A simple, elegant task manager to keep track of your daily activities.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="project-list.css">
+    <link rel="stylesheet" href="project-dashboard.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar will be injected here or statically added -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">Workspace</span>
+            </div>
+
+            <nav class="sidebar__menu">
+                <div class="menu-label">Main Menu</div>
+                <a href="#" class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    Home
+                </a>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                        <line x1="9" y1="21" x2="9" y2="9" />
+                    </svg>
+                    Templates
+                </a>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Inbox
+                </a>
+
+                <div class="menu-label">Settings</div>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar__profile">
+                <div class="profile-avatar"></div>
+                <div class="profile-info">
+                    <span class="profile-name">Michael R.</span>
+                    <span class="profile-role">Free Plan</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="container">
+                <header>
+                    <h1>My Tasks</h1>
+                    <p class="subtitle">Stay organized and productive.</p>
+                </header>
+
+                <div id="body" class="body">
+                    <!-- Projects will be dynamically loaded here via JavaScript -->
+                </div>
+
+                <!-- Project Modal -->
+                <div id="project-modal" class="modal-overlay" aria-hidden="true">
+                    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+
+                        <form id="newProjectForm" novalidate>
+                            <h2 id="projectModalTitle">Add New Project</h2>
+
+                            <label class="form-field">
+                                <span>Title *</span>
+                                <input type="text" name="title" required maxlength="120" autocomplete="off"
+                                    placeholder="My Awesome Project" />
+                            </label>
+
+                            <label class="form-field">
+                                <span>Description</span>
+                                <textarea name="description" rows="4" maxlength="1000"
+                                    placeholder="What is this project about?"></textarea>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Due Date</span>
+                                <input type="date" name="dueDate" />
+                            </label>
+
+                            <label class="form-field">
+                                <span>Status</span>
+                                <select name="status">
+                                    <option value="active">Active</option>
+                                    <option value="paused">Paused</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </label>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="cancelProjectBtn">Cancel</button>
+                                <!-- 
+                          type="submit" triggers form submission
+                          Alternative: type="button" + click listener (more code, same result)
+                        -->
+                                <button type="submit" class="btn-primary">Create</button>
+                            </div>
+
+                            <p class="form-hint">Fields marked * are required.</p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- FAB Button -->
+                <button class="fab" aria-label="Add New Project" id="openProjectModalBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+</body>
+<script type="module" src="./main.js"></script>
+
+</html>
